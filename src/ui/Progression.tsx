@@ -9,13 +9,17 @@ const QUALITIES: [suffix: string, label: string][] = [
   ["add9", "add9"], ["6", "6"], ["m6", "m6"], ["dim", "dim"], ["dim7", "dim7"], ["aug", "aug"], ["5", "5"], ["m7b5", "m7b5"],
 ];
 const PRESETS: [name: string, chart: string][] = [
-  ["Tennessee Whiskey (A Bm Dm A)", "A | % | % | % | Bm | % | % | % | Dm | % | A | % | % | %"],
   ["Pop (Am F C G)", "Am | F | C | G"],
   ["Pop in G (G D Em C)", "G | D | Em | C"],
   ["50s (C Am F G)", "C | Am | F | G"],
   ["Bm workout (Bm G D A)", "Bm | G | D | A"],
   ["12-bar blues in A", "A7 | D7 | A7 | % | D7 | % | A7 | % | E7 | D7 | A7 | E7"],
   ["Beginner (G C D)", "G | C | D | G"],
+];
+
+/** Songs: picking one loads its chords, time signature and tempo, all still editable. */
+const SONGS: { name: string; chart: string; beatsPerBar: number; bpm: number }[] = [
+  { name: "Tennessee Whiskey", chart: "A | % | % | % | Bm | % | % | % | Dm | % | A | % | % | %", beatsPerBar: 6, bpm: 140 },
 ];
 
 type Drop = { kind: "insert" | "replace" | "split"; index: number } | { kind: "remove" } | null;
@@ -103,6 +107,21 @@ export function Progression({ s }: { s: Snapshot }) {
 
   return (
     <div className={`progression ${drag ? "dragging" : ""}`}>
+      {!locked && (
+        <label className="song">
+          Song
+          <select
+            value={SONGS.find((x) => x.chart === s.chartText && x.beatsPerBar === s.beatsPerBar)?.name ?? ""}
+            onChange={(e) => {
+              const song = SONGS.find((x) => x.name === e.target.value);
+              if (song) session.update({ chartText: song.chart, beatsPerBar: song.beatsPerBar, bpm: song.bpm });
+            }}
+          >
+            <option value="">Pick a song…</option>
+            {SONGS.map((x) => <option key={x.name}>{x.name}</option>)}
+          </select>
+        </label>
+      )}
       <div className="chips">
         {bars.map((bar, b) => (
           <span
@@ -160,7 +179,7 @@ export function Progression({ s }: { s: Snapshot }) {
               {custom}
             </span>
             <select value="" onChange={(e) => e.target.value && session.update({ chartText: e.target.value })} aria-label="Presets">
-              <option value="">Presets…</option>
+              <option value="">Progressions…</option>
               {PRESETS.map(([name, chart]) => <option key={name} value={chart}>{name}</option>)}
             </select>
             <button onClick={() => session.update({ chartText: "" })}>Clear</button>

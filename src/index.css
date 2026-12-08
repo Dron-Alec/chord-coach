@@ -65,3 +65,4 @@ button.stop { background: var(--miss); }
 .pc { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; font-size: 0.7rem; color: var(--muted); }
 .pc .fill { width: 100%; background: var(--muted); border-radius: 3px 3px 0 0; min-height: 2px; }
 .pc.expected .fill { background: var(--accent); } .pc.expected span { color: var(--accent); font-weight: 700; }
+.song { display: flex; align-items: center; gap: 8px; font-weight: 600; }
