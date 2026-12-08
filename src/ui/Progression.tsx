@@ -9,6 +9,7 @@ const QUALITIES: [suffix: string, label: string][] = [
   ["add9", "add9"], ["6", "6"], ["m6", "m6"], ["dim", "dim"], ["dim7", "dim7"], ["aug", "aug"], ["5", "5"], ["m7b5", "m7b5"],
 ];
 const PRESETS: [name: string, chart: string][] = [
+  ["Tennessee Whiskey (A Bm Dm A)", "A | % | % | % | Bm | % | % | % | Dm | % | A | % | % | %"],
   ["Pop (Am F C G)", "Am | F | C | G"],
   ["Pop in G (G D Em C)", "G | D | Em | C"],
   ["50s (C Am F G)", "C | Am | F | G"],

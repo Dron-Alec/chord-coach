@@ -55,7 +55,7 @@ const saved = (() => {
 })();
 
 export const store = createStore<Snapshot>({
-  chartText: "Am | F | C | G",
+  chartText: "A | % | % | % | Bm | % | % | % | Dm | % | A | % | % | %",
   bpm: 80,
   beatsPerBar: 4,
   offsetMs: 0,
