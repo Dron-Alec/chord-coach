@@ -19,6 +19,7 @@ export function Transport({ s }: { s: Snapshot }) {
         <select value={s.beatsPerBar} disabled={s.running} onChange={(e) => session.update({ beatsPerBar: num(e) })}>
           <option value={4}>4/4</option>
           <option value={3}>3/4</option>
+          <option value={6}>6/8</option>
         </select>
       </label>
       <span className="muted hint">Space starts and stops</span>

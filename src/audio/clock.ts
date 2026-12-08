@@ -38,7 +38,8 @@ export class Metronome {
   tick() {
     if (this.timer === null) return;
     while (this.nextTime < this.ctx.currentTime + 0.1) {
-      this.click(this.nextTime, this.beat % this.beatsPerBar === 0);
+      const pos = this.beat % this.beatsPerBar;
+      this.click(this.nextTime, pos === 0 || (this.beatsPerBar === 6 && pos === 3)); // 6/8: accent both halves
       this.onBeat?.(this.beat, this.nextTime);
       this.nextTime += this.secondsPerBeat;
       this.beat++;
