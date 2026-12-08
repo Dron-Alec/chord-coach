@@ -19,7 +19,7 @@ const PRESETS: [name: string, chart: string][] = [
 
 /** Songs: picking one loads its chords, time signature and tempo, all still editable. */
 const SONGS: { name: string; chart: string; beatsPerBar: number; bpm: number }[] = [
-  { name: "Tennessee Whiskey", chart: "A | % | Bm | % | Dm | A | %", beatsPerBar: 6, bpm: 120 },
+  { name: "Tennessee Whiskey", chart: "A | Bm | Dm A | A", beatsPerBar: 4, bpm: 50 },
 ];
 
 type Drop = { kind: "insert" | "replace" | "split"; index: number } | { kind: "remove" } | null;
